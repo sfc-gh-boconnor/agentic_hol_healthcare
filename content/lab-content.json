@@ -1,0 +1,1503 @@
+{
+ "industries": [
+  {
+   "id": "hc",
+   "title": "Healthcare and Life Sciences",
+   "summary": "An invented hospital trust and its community care: bed occupancy and patient flow, 30-day readmissions, discharge summaries and referral letters, and protected patient data. Every patient is synthetic.",
+   "business": [
+    "Hospital care",
+    "Community care",
+    "Every business"
+   ],
+   "accent": "#005EB8",
+   "codePrefix": "HC-",
+   "tracks": {
+    "ops": "Operations Manager",
+    "ds": "Data Scientist",
+    "ca": "Clinical Analyst",
+    "ai": "AI Builder",
+    "gov": "Information Governance"
+   },
+   "install": {
+    "steps": [
+     {
+      "name": "Healthcare: hospitals, wards, patients, admissions, beds, clinics",
+      "script": "generate/01_tables.sql"
+     },
+     {
+      "name": "Healthcare: discharge summaries written by AI",
+      "script": "generate/02_ai_text.sql"
+     },
+     {
+      "name": "Healthcare: GP referral letters",
+      "script": "generate/03_assets.sql"
+     },
+     {
+      "name": "Healthcare: attendee access",
+      "script": "generate/04_serve.sql"
+     }
+    ],
+    "demo": "generate/05_demo.sql",
+    "minutes": 1.2,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 28 s, AI discharge summaries 21 s, referral PDFs 15 s, grants 4 s"
+   },
+   "architecture": {
+    "lanes": [
+     {
+      "lane": "Sources",
+      "icon": "Download",
+      "summary": "Generated at install, never shipped as files",
+      "items": [
+       {
+        "name": "Patients and admissions",
+        "detail": "30,000 synthetic patients, 120,000 admissions",
+        "modules": [
+         "HC-C0",
+         "HC-DS1"
+        ]
+       },
+       {
+        "name": "Beds and clinics",
+        "detail": "daily ward census, 150,000 outpatient appointments",
+        "modules": [
+         "HC-C0",
+         "HC-OPS1"
+        ]
+       },
+       {
+        "name": "Letters",
+        "detail": "AI-written discharge summaries, GP referral PDFs",
+        "modules": [
+         "HC-CA1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Understand",
+      "icon": "Sparkles",
+      "summary": "AI SQL on clinical letters",
+      "items": [
+       {
+        "name": "Discharge insights",
+        "detail": "follow-up plan, conditions and actions per summary",
+        "modules": [
+         "HC-CA1"
+        ]
+       },
+       {
+        "name": "Referral triage",
+        "detail": "urgency and specialty read from PDFs",
+        "modules": [
+         "HC-CA1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Serve",
+      "icon": "BarChart3",
+      "summary": "One definition of patient flow",
+      "items": [
+       {
+        "name": "Semantic view",
+        "detail": "occupancy, length of stay, readmission by ward and month",
+        "modules": [
+         "HC-OPS1"
+        ]
+       },
+       {
+        "name": "Readmission risk",
+        "detail": "a model scores who may come back within 30 days",
+        "modules": [
+         "HC-DS1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Act",
+      "icon": "Bot",
+      "summary": "Answers for site and bed managers",
+      "items": [
+       {
+        "name": "Patient flow assistant",
+        "detail": "flow questions and single admissions in plain English",
+        "modules": [
+         "HC-AI1"
+        ]
+       }
+      ]
+     }
+    ],
+    "governance": {
+     "name": "Patient data protected by role and care team",
+     "icon": "ShieldCheck",
+     "detail": "identifiers masked, each care team sees only its own patients (UK GDPR special category data)",
+     "modules": [
+      "HC-GOV1"
+     ]
+    },
+    "intro": "An invented hospital trust's beds, admissions, clinics and letters are generated in the account at install, then every persona works from one governed copy: operations, data science, clinical analysts, AI builders and information governance.",
+    "points": [
+     {
+      "title": "One record of the patient journey",
+      "body": "Admissions, bed census, clinics and discharge summaries join on the patient and the ward, so operations and clinical teams see the same story."
+     },
+     {
+      "title": "Letters are just more data",
+      "body": "Discharge summaries and GP referral letters sit beside the tables and are read with AI SQL, not exported to another tool."
+     },
+     {
+      "title": "The semantic view is the shared language",
+      "body": "Bed occupancy, length of stay and readmission are defined once and reused by Analyst, agents and dashboards."
+     },
+     {
+      "title": "Special category data is protected where it lives",
+      "body": "Health data is special category data under UK GDPR: identifiers are masked by role and each care team sees only its own patients."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Operations managers",
+      "detail": "beds, wards and patient flow"
+     },
+     {
+      "name": "Clinical analysts",
+      "detail": "discharge letters and follow-up"
+     },
+     {
+      "name": "Data scientists",
+      "detail": "readmission risk"
+     },
+     {
+      "name": "Information governance",
+      "detail": "patient data by care team"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Patient administration",
+      "detail": "patients, admissions, wards",
+      "modules": [
+       "HC-C0",
+       "HC-DS1"
+      ]
+     },
+     {
+      "name": "Beds and clinics",
+      "detail": "occupancy and clinic slots",
+      "modules": [
+       "HC-C0",
+       "HC-OPS1"
+      ]
+     },
+     {
+      "name": "Letters",
+      "detail": "discharge summaries and referrals",
+      "modules": [
+       "HC-CA1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Patient flow assistant",
+       "detail": "answers about admissions and stays",
+       "modules": [
+        "HC-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "HC-C0",
+        "HC-DS1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Patient flow semantic view",
+       "detail": "admissions, length of stay, readmissions, occupancy",
+       "modules": [
+        "HC-OPS1"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "follow-up plans from discharge letters; referral triage",
+       "modules": [
+        "HC-CA1"
+       ]
+      },
+      {
+       "name": "Readmission model",
+       "detail": "patients likely to come back",
+       "modules": [
+        "HC-DS1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "HC-CA1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "HC-DS1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Hospital tables",
+       "detail": "hospitals, wards, patients, admissions",
+       "modules": [
+        "HC-C0"
+       ]
+      },
+      {
+       "name": "Letters as text",
+       "detail": "discharge summaries and referrals",
+       "modules": [
+        "HC-CA1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "discharge insights and worklists",
+       "modules": [
+        "HC-CA1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask patient identifiers",
+      "detail": "names, address and contact details by role",
+      "modules": [
+       "HC-GOV1"
+      ]
+     },
+     {
+      "name": "Care team access",
+      "detail": "each team sees its own patients",
+      "modules": [
+       "HC-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Partner organisations",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
+   "pathways": {
+    "Operations Manager": {
+     "blurb": "See which wards are full and when, and give site managers one trusted definition of bed occupancy they can question in plain English.",
+     "modules": [
+      "HC-C0",
+      "HC-OPS1"
+     ]
+    },
+    "Data Scientist": {
+     "blurb": "Find the discharges most likely to come back as emergencies within 30 days, and explain why, before the patient leaves.",
+     "modules": [
+      "HC-C0",
+      "HC-DS1"
+     ]
+    },
+    "Clinical Analyst": {
+     "blurb": "Turn discharge summaries and GP referral letters into follow-up worklists and triage queues with AI SQL.",
+     "modules": [
+      "HC-C0",
+      "HC-CA1"
+     ]
+    },
+    "AI Builder": {
+     "blurb": "Build a patient flow assistant that answers bed and readmission questions and looks up single admissions, on the same governed data.",
+     "modules": [
+      "HC-C0",
+      "HC-OPS1",
+      "HC-AI1"
+     ]
+    },
+    "Information Governance": {
+     "blurb": "Let analysts work with patient data without seeing who the patients are, and make sure each care team sees only its own patients.",
+     "modules": [
+      "HC-C0",
+      "HC-GOV1"
+     ]
+    }
+   },
+   "useCases": [
+    "hc-safer-discharge",
+    "hc-bed-flow-answers",
+    "hc-community-follow-up"
+   ],
+   "ui": {
+    "appTitle": "Healthcare and Life Sciences Lab Companion",
+    "eyebrow": "Hands-on lab · Healthcare and Life Sciences",
+    "welcome": {
+     "headline": "What if the hospital's data could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: a trusted view of beds and patient flow, a model for avoidable readmissions and letters read by AI instead of by hand.",
+      "Everything runs in your own Snowflake account. Every patient, ward and GP practice is synthetic and generated at install, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "See patient flow clearly",
+      "text": "One definition of bed occupancy, length of stay and readmission that site managers can question themselves."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI read the letters",
+      "text": "Discharge summaries and GP referral PDFs become follow-up plans and triage queues with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a patient flow assistant that answers bed questions and looks up one stay."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Protect patient data",
+      "text": "Identifiers are masked and each care team sees only its own patients."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Operations Manager",
+       "modules": "HC-OPS1",
+       "label": "What you'll do:",
+       "text": "See which wards are full and when, and give site managers one trusted definition of bed occupancy they can question in plain English."
+      },
+      {
+       "name": "Data Scientist",
+       "modules": "HC-DS1",
+       "label": "What you'll do:",
+       "text": "Find the discharges most likely to come back as emergencies within 30 days, and explain why, before the patient leaves."
+      },
+      {
+       "name": "Clinical Analyst",
+       "modules": "HC-CA1",
+       "label": "What you'll do:",
+       "text": "Turn discharge summaries and GP referral letters into follow-up worklists and triage queues with AI SQL."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "HC-OPS1, HC-AI1",
+       "label": "What you'll do:",
+       "text": "Build a patient flow assistant that answers bed and readmission questions and looks up single admissions, on the same governed data."
+      },
+      {
+       "name": "Information Governance",
+       "modules": "HC-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts work with patient data without seeing who the patients are, and make sure each care team sees only its own patients."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with HC-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your trust",
+    "pathwayIntro": "Start with HC-C0, then follow your pathway.",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": true,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "healthcare",
+       "name": "Healthcare",
+       "business": "Every business",
+       "schema": "AIHOL.HEALTHCARE",
+       "summary": "9 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "HC_HOSPITALS",
+         "grain": "one row per hospital",
+         "rows": 5
+        },
+        {
+         "name": "HC_WARDS",
+         "grain": "one row per ward, with beds",
+         "rows": 50
+        },
+        {
+         "name": "HC_PATIENTS",
+         "grain": "one row per synthetic patient",
+         "rows": 30000
+        },
+        {
+         "name": "HC_PATIENT_CONDITIONS",
+         "grain": "one row per patient per long-term condition",
+         "rows": 75973
+        },
+        {
+         "name": "HC_ADMISSIONS",
+         "grain": "one row per admission, with discharge and 30-day readmission",
+         "rows": 120000
+        },
+        {
+         "name": "HC_BED_OCCUPANCY",
+         "grain": "one row per ward per day (midnight census)",
+         "rows": 33400
+        },
+        {
+         "name": "HC_OUTPATIENT_APPOINTMENTS",
+         "grain": "one row per outpatient appointment",
+         "rows": 150000
+        },
+        {
+         "name": "HC_DISCHARGE_SUMMARIES",
+         "grain": "one row per discharge summary (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "HC_REFERRAL_KEY",
+         "grain": "one PDF GP referral letter per row",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "HC-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   },
+   "demo": {
+    "title": "Healthcare and Life Sciences on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: bed pressure and patient flow, the patients most likely to come back, and clinical letters read by AI instead of by hand.",
+    "leader": {
+     "headline": "See the finished healthcare data products in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of occupancy, readmission risk and discharge follow-up. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "One version of the trust",
+      "story": [
+       "Five hospitals, one trust — until recently five different answers on how full the wards were.",
+       "One platform now gives every site manager the same number: admissions, length of stay, readmission rate and bed occupancy."
+      ],
+      "sql": "SELECT TOTAL_ADMISSIONS, AVG_LOS_DAYS, READMISSION_RATE_PCT, BED_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "TOTAL_ADMISSIONS",
+         "label": "Admissions, last 12 months",
+         "format": "number"
+        },
+        {
+         "column": "AVG_LOS_DAYS",
+         "label": "Average length of stay (days)",
+         "format": "number"
+        },
+        {
+         "column": "READMISSION_RATE_PCT",
+         "label": "30-day readmission rate",
+         "format": "percent"
+        },
+        {
+         "column": "BED_OCCUPANCY_PCT",
+         "label": "Bed occupancy (all wards)",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "HC-C0",
+       "HC-OPS1"
+      ],
+      "outcome": "The board meeting starts from the same number, not a debate about whose occupancy figure is right."
+     },
+     {
+      "id": "wards-under-pressure",
+      "title": "Find the wards running full",
+      "story": [
+       "Elderly care wards fill faster than any other specialty, and at Wyndham Royal Infirmary they were above capacity for 284 days.",
+       "Before this platform those numbers lived in ward managers' spreadsheets, days after the event."
+      ],
+      "sql": "SELECT SPECIALTY, AVG_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_OCCUPANCY_BY_SPECIALTY ORDER BY AVG_OCCUPANCY_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "SPECIALTY",
+       "y": "AVG_OCCUPANCY_PCT",
+       "label": "Average bed occupancy, last 90 days (%)",
+       "format": "percent"
+      },
+      "took": [
+       "HC-OPS1"
+      ],
+      "outcome": "Site managers see which ward to prioritise for discharge planning before the morning safety huddle."
+     },
+     {
+      "id": "winter-surge",
+      "title": "When the pressure peaks",
+      "story": [
+       "Every winter, emergency admissions run a day longer, turning an 85% summer into a 99% January.",
+       "The trust now plans surge capacity from the same occupancy figure, not estimates from individual site teams."
+      ],
+      "sql": "SELECT MONTH, AVG_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_MONTHLY_OCCUPANCY ORDER BY MONTH",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "AVG_OCCUPANCY_PCT",
+       "label": "Trust-wide average bed occupancy by month (%)",
+       "format": "percent"
+      },
+      "took": [
+       "HC-OPS1"
+      ],
+      "outcome": "Operational teams model winter surge scenarios weeks earlier, with a single number everyone trusts."
+     },
+     {
+      "id": "readmission-risk",
+      "title": "Find the patients likely to come back",
+      "story": [
+       "Patients aged 75 or over, with three or more long-term conditions, sent home at the weekend come back as emergencies 36% of the time.",
+       "That is five times the rate for standard-risk patients.",
+       "A classification model built in SQL identifies them before the discharge letter is written."
+      ],
+      "sql": "SELECT RISK_GROUP, DISCHARGES, READMISSION_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_READMISSION_BY_RISK ORDER BY READMISSION_RATE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "RISK_GROUP",
+       "y": "READMISSION_RATE_PCT",
+       "label": "30-day readmission rate by risk group (%)",
+       "format": "percent"
+      },
+      "took": [
+       "HC-DS1"
+      ],
+      "outcome": "Ward teams focus discharge planning where it cuts most readmissions, and commissioners see the evidence for community wrap-around care."
+     },
+     {
+      "id": "missed-appointments",
+      "title": "Close the missed-appointment gap",
+      "story": [
+       "Under-35s who do not receive a text reminder miss nearly one appointment in four.",
+       "The same age group sent a reminder misses one in twelve.",
+       "Closing that gap would reclaim thousands of clinic slots a year."
+      ],
+      "sql": "SELECT SEGMENT, APPOINTMENTS, DNA_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_DNA_BY_SEGMENT ORDER BY DNA_RATE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "SEGMENT",
+       "y": "DNA_RATE_PCT",
+       "label": "Did-not-attend rate by reminder and age group (%)",
+       "format": "percent"
+      },
+      "took": [
+       "HC-OPS1"
+      ],
+      "outcome": "The outpatient team makes the case for universal SMS reminders with one number, not a hunch."
+     },
+     {
+      "id": "follow-up-plans",
+      "title": "Turn discharge letters into action lists",
+      "story": [
+       "Every discharge summary now yields a structured follow-up plan, extracted by AI from plain clinical text.",
+       "Community nurses and care co-ordinators know which patients to call before they leave the ward."
+      ],
+      "sql": "SELECT FOLLOW_UP, SUMMARIES FROM AIHOL_DEMO.HC.DEMO_FOLLOW_UP_PLANS ORDER BY SUMMARIES DESC",
+      "view": {
+       "type": "bar",
+       "x": "FOLLOW_UP",
+       "y": "SUMMARIES",
+       "label": "Discharge summaries by follow-up plan",
+       "format": "number"
+      },
+      "took": [
+       "HC-CA1"
+      ],
+      "outcome": "Clinical teams hand over to community care with a structured action list, not a pile of PDFs to read."
+     },
+     {
+      "id": "readmission-by-specialty",
+      "title": "See where readmissions come from",
+      "story": [
+       "Elderly care has the highest readmission rate because its patients are older and frailer, not because its care is worse.",
+       "The data makes that visible, so the right conversation happens: community support, not ward blame.",
+       "Commissioners can direct funding to where the evidence points."
+      ],
+      "sql": "SELECT SPECIALTY, ADMISSIONS, READMITTED, READMISSION_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_READMISSION_BY_SPECIALTY ORDER BY READMISSION_RATE_PCT DESC",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "SPECIALTY",
+         "label": "Specialty",
+         "format": "text"
+        },
+        {
+         "column": "ADMISSIONS",
+         "label": "Discharges",
+         "format": "number"
+        },
+        {
+         "column": "READMITTED",
+         "label": "Readmitted within 30 days",
+         "format": "number"
+        },
+        {
+         "column": "READMISSION_RATE_PCT",
+         "label": "Readmission rate",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "HC-DS1"
+      ],
+      "outcome": "Clinicians and commissioners debate readmissions with evidence, distinguishing patient complexity from care quality."
+     }
+    ]
+   }
+  }
+ ],
+ "modules": [
+  {
+   "code": "HC-C0",
+   "title": "Tour the hospital trust's data",
+   "persona": "Everyone",
+   "minutes": 10,
+   "prerequisites": "None. The healthcare data is generated in this account at install (`AIHOL.HEALTHCARE`)",
+   "optional": "",
+   "question": "What does a hospital trust know about its beds, patients and clinics, and where does it live?",
+   "build": [
+    "A one-page picture of the trust's data: hospitals, wards, patients, admissions, beds, clinics, discharge summaries and referral letters",
+    "Admissions, length of stay and 30-day readmission by age band"
+   ],
+   "steps": [
+    {
+     "title": "Open Cortex Code",
+     "body": "1. At the top left of Snowsight, switch the toggle from **Home** to **CoCo**.\n2. Press **New session**.\n3. Paste each prompt in this module into the **How can I help?** box, and **Allow** the queries.",
+     "where": "the **CoCo** tab, **New session**",
+     "prompt": "",
+     "sql": "",
+     "expect": "the Cortex Code screen with a **How can I help?** box",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See what the trust holds",
+     "body": "**Tip:** the tables join on PATIENT_ID, WARD_ID and HOSPITAL_ID. Discharge summaries join to admissions on ADMISSION_ID.",
+     "where": "",
+     "prompt": "Describe the healthcare data in AIHOL.HEALTHCARE: HC_HOSPITALS, HC_WARDS, HC_PATIENTS, HC_PATIENT_CONDITIONS, HC_ADMISSIONS, HC_BED_OCCUPANCY, HC_OUTPATIENT_APPOINTMENTS and HC_DISCHARGE_SUMMARIES, plus the GP referral letters on stage @AIHOL.HEALTHCARE.HC_REFERRALS. Give row counts, the key columns and how the tables join. Don't ask which database to use.",
+     "sql": "",
+     "expect": "5 hospitals, 50 wards, 30,000 patients, 120,000 admissions, 33,400 ward-days of bed census, 150,000 outpatient appointments, 400 discharge summaries and 100 referral letters",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See who stays longest and comes back",
+     "body": "",
+     "where": "",
+     "prompt": "Using AIHOL.HEALTHCARE.HC_ADMISSIONS joined to HC_PATIENTS on PATIENT_ID, show admissions, average LENGTH_OF_STAY_DAYS and the 30-day readmission rate (share of READMITTED_WITHIN_30_DAYS that is TRUE, ignoring NULLs) by age band: 18-49, 50-74 and 75+. Sort by age band.",
+     "sql": "",
+     "expect": "patients aged 75+ stay about 6.2 days against about 4.2, and are readmitted about 18.9% of the time against 5.9% for 18-49s",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "core",
+   "industry": "hc",
+   "sqlPath": "industries/hc/core/C0_tour.sql",
+   "sql": "-- HC-C0 answer key: the hospital trust's data in one look\nSELECT 'HC_HOSPITALS' AS TABLE_NAME, COUNT(*) AS ROWS_ FROM AIHOL.HEALTHCARE.HC_HOSPITALS\nUNION ALL SELECT 'HC_WARDS', COUNT(*) FROM AIHOL.HEALTHCARE.HC_WARDS\nUNION ALL SELECT 'HC_PATIENTS', COUNT(*) FROM AIHOL.HEALTHCARE.HC_PATIENTS\nUNION ALL SELECT 'HC_PATIENT_CONDITIONS', COUNT(*) FROM AIHOL.HEALTHCARE.HC_PATIENT_CONDITIONS\nUNION ALL SELECT 'HC_ADMISSIONS', COUNT(*) FROM AIHOL.HEALTHCARE.HC_ADMISSIONS\nUNION ALL SELECT 'HC_BED_OCCUPANCY', COUNT(*) FROM AIHOL.HEALTHCARE.HC_BED_OCCUPANCY\nUNION ALL SELECT 'HC_OUTPATIENT_APPOINTMENTS', COUNT(*) FROM AIHOL.HEALTHCARE.HC_OUTPATIENT_APPOINTMENTS\nUNION ALL SELECT 'HC_DISCHARGE_SUMMARIES', COUNT(*) FROM AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES;\n\nSELECT COUNT(*) AS REFERRAL_LETTERS FROM DIRECTORY(@AIHOL.HEALTHCARE.HC_REFERRALS);\n\n-- Length of stay and 30-day readmission by age band\nSELECT CASE WHEN p.AGE >= 75 THEN '75+' WHEN p.AGE >= 50 THEN '50-74' ELSE '18-49' END AS AGE_BAND,\n       COUNT(*) AS ADMISSIONS,\n       ROUND(AVG(a.LENGTH_OF_STAY_DAYS), 1) AS AVG_LOS_DAYS,\n       ROUND(100 * COUNT_IF(a.READMITTED_WITHIN_30_DAYS) / NULLIF(COUNT(a.READMITTED_WITHIN_30_DAYS), 0), 1) AS READMISSION_RATE_PCT\n  FROM AIHOL.HEALTHCARE.HC_ADMISSIONS a JOIN AIHOL.HEALTHCARE.HC_PATIENTS p USING (PATIENT_ID)\n GROUP BY 1 ORDER BY 1;\n"
+  },
+  {
+   "code": "HC-OPS1",
+   "title": "Find the wards under pressure",
+   "persona": "Operations Manager",
+   "minutes": 30,
+   "prerequisites": "HC-C0",
+   "optional": "",
+   "question": "Which wards are running full, when does the pressure peak, and can a site manager ask \"how full was Elderly care last winter?\" and get the number the board sees?",
+   "build": [
+    "Semantic view `ANALYTICS.HC_PATIENT_FLOW_SV`: admissions, length of stay, 30-day readmission and bed occupancy by hospital, ward, specialty and month",
+    "Answers in plain English from Cortex Analyst, on that one definition",
+    "A view of missed outpatient appointments, and what drives them"
+   ],
+   "steps": [
+    {
+     "title": "Define patient flow once",
+     "body": "",
+     "where": "",
+     "prompt": "Create the semantic view AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV over AIHOL.HEALTHCARE: logical tables admissions (HC_ADMISSIONS, key ADMISSION_ID), occupancy (HC_BED_OCCUPANCY, key OCCUPANCY_DATE and WARD_ID), wards (HC_WARDS, key WARD_ID), hospitals (HC_HOSPITALS, key HOSPITAL_ID) and patients (HC_PATIENTS, key PATIENT_ID), with admissions joined to wards on WARD_ID and to patients on PATIENT_ID, occupancy joined to wards on WARD_ID, and wards joined to hospitals on HOSPITAL_ID. Dimensions: hospital_name, ward_name, specialty, admission_method, discharge_day, admission_month (month of ADMITTED_AT), occupancy_date, occupancy_month (month of OCCUPANCY_DATE), care_team, age_band (18-49, 50-74, 75+ from AGE). Metrics: admissions (count of ADMISSION_ID), average_length_of_stay (average LENGTH_OF_STAY_DAYS), readmission_rate (100 times the share of READMITTED_WITHIN_30_DAYS that is TRUE, ignoring NULLs), bed_occupancy_pct (100 times SUM(OCCUPIED_BEDS) divided by SUM(BEDS_AVAILABLE)), occupied_bed_days (SUM(OCCUPIED_BEDS)) and days_over_capacity (count of rows where OCCUPIED_BEDS is greater than BEDS_AVAILABLE). Add synonyms such as ALOS for average_length_of_stay. Don't use patient names or contact details as dimensions. Don't ask which source to use.",
+     "sql": "",
+     "expect": "the semantic view created, with 5 tables, 10 dimensions and 6 metrics",
+     "checkId": "hc_ops1_semantic_view",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find the fullest wards",
+     "body": "",
+     "where": "",
+     "prompt": "Using the semantic view AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV, which hospital and specialty had the highest bed occupancy over the whole period, with days over capacity? Show the top 5, highest first.",
+     "sql": "",
+     "expect": "Elderly care at Wyndham Royal Infirmary leads at 99.9%, over capacity on 284 ward-days, well ahead of the next (about 93.3%)",
+     "checkId": "hc_ops1_semantic_query",
+     "pasteInto": ""
+    },
+    {
+     "title": "See when the pressure peaks",
+     "body": "**Tip:** winter emergency stays run about a day longer, so the same number of admissions fills more beds.",
+     "where": "",
+     "prompt": "Using AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV, show bed occupancy by occupancy_month for the whole trust, oldest first, and tell me which months are above 95%.",
+     "sql": "",
+     "expect": "about 84-88% from spring to autumn, rising to 95.4% in December 2025 and 99.2% in January 2026",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Prove it matches the raw census",
+     "body": "**Tip:** this is why a semantic view matters: Analyst, agents and dashboards all use this definition, so nobody's occupancy figures drift.",
+     "where": "",
+     "prompt": "Check that HC_PATIENT_FLOW_SV's bed occupancy for 1 December 2025 to 28 February 2026 equals 100 * SUM(OCCUPIED_BEDS) / SUM(BEDS_AVAILABLE) from AIHOL.HEALTHCARE.HC_BED_OCCUPANCY for the same dates, and show both numbers.",
+     "sql": "",
+     "expect": "both are 97.6%",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find the missed appointments",
+     "body": "**Important:** every missed slot is a slot another patient could have used. Text reminders are the cheapest fix the data points to.",
+     "where": "",
+     "prompt": "Using AIHOL.HEALTHCARE.HC_OUTPATIENT_APPOINTMENTS joined to HC_PATIENTS on PATIENT_ID, show appointments and the did-not-attend rate (share of DID_NOT_ATTEND that is TRUE) by SMS_REMINDER_SENT and age group (under 35, 35 and over), highest rate first.",
+     "sql": "",
+     "expect": "under-35s with no text reminder miss 23.7% of appointments, against 5.0% for over-35s who got a reminder",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "hc",
+   "track": "Operations Manager",
+   "sqlPath": "industries/hc/modules/hc-ops1_patient_flow/hc-ops1.sql",
+   "sql": "-- HC-OPS1 answer key\nCREATE OR REPLACE SEMANTIC VIEW AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV\n  TABLES (\n    admissions AS AIHOL.HEALTHCARE.HC_ADMISSIONS PRIMARY KEY (ADMISSION_ID) WITH SYNONYMS = ('spells', 'inpatient stays') COMMENT = 'One row per admission, with discharge and 30-day readmission',\n    occupancy AS AIHOL.HEALTHCARE.HC_BED_OCCUPANCY PRIMARY KEY (OCCUPANCY_DATE, WARD_ID) WITH SYNONYMS = ('bed census', 'beds') COMMENT = 'Midnight bed census, one row per ward per day',\n    wards AS AIHOL.HEALTHCARE.HC_WARDS PRIMARY KEY (WARD_ID) COMMENT = 'One row per ward',\n    hospitals AS AIHOL.HEALTHCARE.HC_HOSPITALS PRIMARY KEY (HOSPITAL_ID) WITH SYNONYMS = ('sites') COMMENT = 'One row per hospital',\n    patients AS AIHOL.HEALTHCARE.HC_PATIENTS PRIMARY KEY (PATIENT_ID) COMMENT = 'One row per synthetic patient'\n  )\n  RELATIONSHIPS (\n    admission_ward AS admissions (WARD_ID) REFERENCES wards,\n    admission_patient AS admissions (PATIENT_ID) REFERENCES patients,\n    occupancy_ward AS occupancy (WARD_ID) REFERENCES wards,\n    ward_hospital AS wards (HOSPITAL_ID) REFERENCES hospitals\n  )\n  FACTS (\n    admissions.length_of_stay AS LENGTH_OF_STAY_DAYS,\n    occupancy.occupied_beds AS OCCUPIED_BEDS,\n    occupancy.beds_available AS BEDS_AVAILABLE\n  )\n  DIMENSIONS (\n    hospitals.hospital_name AS HOSPITAL_NAME,\n    wards.ward_name AS WARD_NAME,\n    wards.specialty AS SPECIALTY WITH SYNONYMS = ('department'),\n    admissions.admission_method AS ADMISSION_METHOD,\n    admissions.discharge_day AS DISCHARGE_DAY,\n    admissions.admission_month AS DATE_TRUNC('month', ADMITTED_AT),\n    occupancy.occupancy_date AS OCCUPANCY_DATE,\n    occupancy.occupancy_month AS DATE_TRUNC('month', OCCUPANCY_DATE),\n    patients.care_team AS CARE_TEAM,\n    patients.age_band AS CASE WHEN AGE >= 75 THEN '75+' WHEN AGE >= 50 THEN '50-74' ELSE '18-49' END\n  )\n  METRICS (\n    admissions.admissions AS COUNT(ADMISSION_ID),\n    admissions.average_length_of_stay AS AVG(LENGTH_OF_STAY_DAYS) WITH SYNONYMS = ('ALOS', 'average stay'),\n    admissions.readmission_rate AS 100 * COUNT_IF(READMITTED_WITHIN_30_DAYS) / NULLIF(COUNT(READMITTED_WITHIN_30_DAYS), 0) WITH SYNONYMS = ('30-day readmission rate'),\n    occupancy.bed_occupancy_pct AS 100 * SUM(OCCUPIED_BEDS) / NULLIF(SUM(BEDS_AVAILABLE), 0) WITH SYNONYMS = ('occupancy', 'bed occupancy'),\n    occupancy.occupied_bed_days AS SUM(OCCUPIED_BEDS),\n    occupancy.days_over_capacity AS COUNT_IF(OCCUPIED_BEDS > BEDS_AVAILABLE) WITH SYNONYMS = ('ward days over capacity')\n  )\n  COMMENT = 'Patient flow: one definition of admissions, length of stay, readmission and bed occupancy (HC-OPS1)';\n\n-- the fullest wards last winter\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV\n    DIMENSIONS hospitals.hospital_name, wards.specialty\n    METRICS occupancy.bed_occupancy_pct, occupancy.days_over_capacity\n    WHERE occupancy.occupancy_date BETWEEN '2025-12-01' AND '2026-02-28')\n ORDER BY BED_OCCUPANCY_PCT DESC LIMIT 5;\n\n-- the semantic view agrees with the raw census\nSELECT (SELECT ROUND(BED_OCCUPANCY_PCT, 1) FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV\n            METRICS occupancy.bed_occupancy_pct WHERE occupancy.occupancy_date BETWEEN '2025-12-01' AND '2026-02-28')) AS SEMANTIC_VIEW_PCT,\n       (SELECT ROUND(100 * SUM(OCCUPIED_BEDS) / SUM(BEDS_AVAILABLE), 1) FROM AIHOL.HEALTHCARE.HC_BED_OCCUPANCY\n         WHERE OCCUPANCY_DATE BETWEEN '2025-12-01' AND '2026-02-28') AS RAW_PCT;\n\n-- missed outpatient appointments: text reminders and age\nSELECT SMS_REMINDER_SENT, IFF(p.AGE < 35, 'Under 35', '35 and over') AS AGE_GROUP, COUNT(*) AS APPOINTMENTS,\n       ROUND(100 * AVG(IFF(DID_NOT_ATTEND, 1, 0)), 1) AS DNA_RATE_PCT\n  FROM AIHOL.HEALTHCARE.HC_OUTPATIENT_APPOINTMENTS o JOIN AIHOL.HEALTHCARE.HC_PATIENTS p USING (PATIENT_ID)\n GROUP BY 1, 2 ORDER BY DNA_RATE_PCT DESC;\n"
+  },
+  {
+   "code": "HC-DS1",
+   "title": "Find the patients likely to come back",
+   "persona": "Data Scientist",
+   "minutes": 35,
+   "prerequisites": "HC-C0",
+   "optional": "",
+   "question": "Which discharges are most likely to return as an emergency within 30 days, and what gives them away, so the ward can plan extra support before the patient goes home?",
+   "build": [
+    "Table `ML.HC_READMIT_FEATURES`: one row per discharge in 2026, with the patient, the stay and whether they were readmitted",
+    "Classification model `ML.HC_READMIT_MODEL`, trained in SQL",
+    "Table `ML.HC_READMIT_SCORES`: a readmission probability for every discharge"
+   ],
+   "steps": [
+    {
+     "title": "Build the features",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ML.HC_READMIT_FEATURES from AIHOL.HEALTHCARE.HC_ADMISSIONS joined to HC_PATIENTS on PATIENT_ID: one row per admission discharged from 1 January 2026 up to (not including) 1 November 2026 where READMITTED_WITHIN_30_DAYS is not NULL. Columns: ADMISSION_ID, PATIENT_ID, AGE, SEX, CONDITION_COUNT, DEPRIVATION_DECILE, ADMISSION_METHOD, SPECIALTY, LENGTH_OF_STAY_DAYS, WEEKEND_DISCHARGE, DISCHARGE_DESTINATION, PRIOR_ADMISSIONS_12M (the patient's admissions in the 365 days before this one) and READMITTED (= READMITTED_WITHIN_30_DAYS). Don't use names or contact details. Don't ask which source to use.",
+     "sql": "",
+     "expect": "52,075 discharges, 5,519 readmitted (10.6%)",
+     "checkId": "hc_ds1_features",
+     "pasteInto": ""
+    },
+    {
+     "title": "Train the model",
+     "body": "**Tip:** the pattern is built into the generated data as a mix of three features (age, conditions and weekend discharge), so no single feature importance shows it. The next step finds it.",
+     "where": "",
+     "prompt": "Train a Snowflake ML classification model AIHOL.ML.HC_READMIT_MODEL on AIHOL.ML.HC_READMIT_FEATURES with target READMITTED, using AGE, SEX, CONDITION_COUNT, DEPRIVATION_DECILE, ADMISSION_METHOD, SPECIALTY, LENGTH_OF_STAY_DAYS, WEEKEND_DISCHARGE, DISCHARGE_DESTINATION and PRIOR_ADMISSIONS_12M. Then show its evaluation metrics and feature importance.",
+     "sql": "",
+     "expect": "the model trained in under a minute with an AUC of about 0.7 (0.69 and 0.71 in two test runs). AGE ranks highest; WEEKEND_DISCHARGE ranks near the bottom on its own",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Score every discharge",
+     "body": "**Important:** the model supports discharge planning; it does not make clinical decisions. A high score is a prompt to check the patient's support at home, not a reason to keep them in.",
+     "where": "",
+     "prompt": "Create AIHOL.ML.HC_READMIT_SCORES with ADMISSION_ID, PATIENT_ID, AGE, CONDITION_COUNT, WEEKEND_DISCHARGE, SPECIALTY, READMITTED and READMIT_PROBABILITY (the probability of TRUE) from AIHOL.ML.HC_READMIT_MODEL for every row in HC_READMIT_FEATURES. Then compare the average READMIT_PROBABILITY and the actual readmission rate for three groups: aged 75+ with 3+ conditions discharged at a weekend, aged 75+ with 3+ conditions discharged on a weekday, and everyone else.",
+     "sql": "",
+     "expect": "a score for every discharge. Patients aged 75+ with 3 or more conditions sent home at a weekend score 0.35 (actual 35.6%), against 0.12 on a weekday and 0.07 for everyone else",
+     "checkId": "hc_ds1_scored",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "hc",
+   "track": "Data Scientist",
+   "sqlPath": "industries/hc/modules/hc-ds1_readmission_risk/hc-ds1.sql",
+   "sql": "-- HC-DS1 answer key: who is likely to come back as an emergency within 30 days of discharge\nCREATE OR REPLACE TABLE AIHOL.ML.HC_READMIT_FEATURES AS\nSELECT a.ADMISSION_ID, a.PATIENT_ID,\n       p.AGE, p.SEX, p.CONDITION_COUNT, p.DEPRIVATION_DECILE,\n       a.ADMISSION_METHOD, a.SPECIALTY, a.LENGTH_OF_STAY_DAYS, a.WEEKEND_DISCHARGE, a.DISCHARGE_DESTINATION,\n       (SELECT COUNT(*) FROM AIHOL.HEALTHCARE.HC_ADMISSIONS b\n         WHERE b.PATIENT_ID = a.PATIENT_ID AND b.ADMITTED_AT < a.ADMITTED_AT\n           AND b.ADMITTED_AT >= DATEADD(day, -365, a.ADMITTED_AT)) AS PRIOR_ADMISSIONS_12M,\n       a.READMITTED_WITHIN_30_DAYS AS READMITTED\n  FROM AIHOL.HEALTHCARE.HC_ADMISSIONS a\n  JOIN AIHOL.HEALTHCARE.HC_PATIENTS p USING (PATIENT_ID)\n WHERE a.DISCHARGED_AT >= '2026-01-01' AND a.DISCHARGED_AT < '2026-11-01'\n   AND a.READMITTED_WITHIN_30_DAYS IS NOT NULL;\n\nSELECT COUNT(*) AS DISCHARGES, COUNT_IF(READMITTED) AS READMITTED, ROUND(100 * AVG(IFF(READMITTED, 1, 0)), 1) AS PCT\n  FROM AIHOL.ML.HC_READMIT_FEATURES;\n\n-- Train in SQL with a classification model, then score every discharge\nCREATE OR REPLACE SNOWFLAKE.ML.CLASSIFICATION AIHOL.ML.HC_READMIT_MODEL(\n    INPUT_DATA => SYSTEM$QUERY_REFERENCE('SELECT AGE, SEX, CONDITION_COUNT, DEPRIVATION_DECILE, ADMISSION_METHOD, SPECIALTY, LENGTH_OF_STAY_DAYS, WEEKEND_DISCHARGE, DISCHARGE_DESTINATION, PRIOR_ADMISSIONS_12M, READMITTED FROM AIHOL.ML.HC_READMIT_FEATURES'),\n    TARGET_COLNAME => 'READMITTED');\n\nCALL AIHOL.ML.HC_READMIT_MODEL!SHOW_EVALUATION_METRICS();\nCALL AIHOL.ML.HC_READMIT_MODEL!SHOW_GLOBAL_EVALUATION_METRICS();\nCALL AIHOL.ML.HC_READMIT_MODEL!SHOW_FEATURE_IMPORTANCE();\n\nCREATE OR REPLACE TABLE AIHOL.ML.HC_READMIT_SCORES AS\nSELECT ADMISSION_ID, PATIENT_ID, AGE, CONDITION_COUNT, WEEKEND_DISCHARGE, SPECIALTY, READMITTED,\n       AIHOL.ML.HC_READMIT_MODEL!PREDICT(INPUT_DATA => OBJECT_CONSTRUCT(*)):probability:\"True\"::FLOAT AS READMIT_PROBABILITY\n  FROM AIHOL.ML.HC_READMIT_FEATURES;\n\n-- the planted pattern: older patients with several conditions sent home at a weekend\nSELECT CASE WHEN AGE >= 75 AND CONDITION_COUNT >= 3 AND WEEKEND_DISCHARGE THEN '75+, 3+ conditions, weekend discharge'\n            WHEN AGE >= 75 AND CONDITION_COUNT >= 3 THEN '75+, 3+ conditions, weekday discharge'\n            ELSE 'Everyone else' END AS GROUP_NAME,\n       COUNT(*) AS DISCHARGES,\n       ROUND(AVG(READMIT_PROBABILITY), 3) AS AVG_PREDICTED,\n       ROUND(AVG(IFF(READMITTED, 1, 0)), 3) AS ACTUAL_RATE\n  FROM AIHOL.ML.HC_READMIT_SCORES GROUP BY 1 ORDER BY AVG_PREDICTED DESC;\n"
+  },
+  {
+   "code": "HC-CA1",
+   "title": "Turn letters into follow-up worklists",
+   "persona": "Clinical Analyst",
+   "minutes": 30,
+   "prerequisites": "HC-C0",
+   "optional": "",
+   "question": "After discharge, who needs a district nurse, a falls clinic or a medication review, and which GP referrals are urgent, without anyone reading 500 letters by hand?",
+   "build": [
+    "Table `ANALYTICS.HC_DISCHARGE_INSIGHTS`: the follow-up plan, conditions and actions for every discharge summary, read by AI SQL",
+    "A community follow-up worklist by specialty",
+    "Table `ANALYTICS.HC_REFERRAL_FIELDS`: hospital number, specialty and urgency read from 100 GP referral letters (PDF)"
+   ],
+   "steps": [
+    {
+     "title": "Read every discharge summary once",
+     "body": "**Tip:** read once into a table, then query it as often as you like. Running AI functions again on the same text spends credits again.",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.HC_DISCHARGE_INSIGHTS from all 400 rows in AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES, with SUMMARY_ID, ADMISSION_ID, PATIENT_ID, SPECIALTY, SUMMARY_TEXT, FOLLOW_UP from AI_CLASSIFY with these labels: GP review within 2 weeks, Outpatient clinic follow-up, District nurse home visit, Pharmacist medication review, Falls clinic referral, No follow-up needed; and FIELDS from AI_EXTRACT with the main reason for admission, the long-term conditions mentioned, and what must happen after discharge in one short sentence. Don't ask which source to use.",
+     "sql": "",
+     "expect": "400 rows, each with one follow-up plan and the extracted fields",
+     "checkId": "hc_ca1_insights",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check AI against the answer key",
+     "body": "**Tip:** this pack's summaries were written by AI from known facts, so you can measure accuracy. With your own letters you'd sample and label a few hundred by hand.",
+     "where": "",
+     "prompt": "In AIHOL.ANALYTICS.HC_DISCHARGE_INSIGHTS, compare FOLLOW_UP with GENERATED_FOLLOW_UP in AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES (the plan each summary was written with). Show the share that match overall and by plan.",
+     "sql": "",
+     "expect": "about 96% match overall (96.0% and 96.3% in two test runs); \"No follow-up needed\" is the weakest (about 89%), because those summaries often still mention routine GP care",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Build the community worklist",
+     "body": "",
+     "where": "",
+     "prompt": "From AIHOL.ANALYTICS.HC_DISCHARGE_INSIGHTS, for FOLLOW_UP in District nurse home visit, Falls clinic referral and Pharmacist medication review, count patients by FOLLOW_UP and SPECIALTY, and add one sentence from AI_AGG over the extracted actions (FIELDS:response:actions) saying what these patients need from community teams. Top 10, largest first.",
+     "sql": "",
+     "expect": "Falls clinic referrals from Elderly care lead (about 25 patients), each group with a plain-English summary of what community teams must do",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Triage the GP referral letters",
+     "body": "**Important:** AI reads the letter; a clinician still makes the triage decision. Use the extracted urgency to order the queue, not to close referrals.",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.HC_REFERRAL_FIELDS with one row per PDF on stage @AIHOL.HEALTHCARE.HC_REFERRALS (use DIRECTORY): FILE_NAME (the relative path) and FIELDS from AI_EXTRACT with TO_FILE, pulling the patient hospital number, the specialty referred to and the urgency (Routine, Urgent or Two-week wait). Then join to AIHOL.HEALTHCARE.HC_REFERRAL_KEY on FILE_NAME and show how many urgencies and hospital numbers match.",
+     "sql": "",
+     "expect": "100 letters read; all 100 urgencies and hospital numbers match",
+     "checkId": "hc_ca1_referrals",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "hc",
+   "track": "Clinical Analyst",
+   "sqlPath": "industries/hc/modules/hc-ca1_discharge_letters/hc-ca1.sql",
+   "sql": "-- HC-CA1 answer key\n-- 1. Read every discharge summary once: the follow-up plan as one label, the conditions and actions as text\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.HC_DISCHARGE_INSIGHTS AS\nSELECT SUMMARY_ID, ADMISSION_ID, PATIENT_ID, SPECIALTY, SUMMARY_TEXT,\n       AI_CLASSIFY(SUMMARY_TEXT, ['GP review within 2 weeks', 'Outpatient clinic follow-up', 'District nurse home visit',\n                                  'Pharmacist medication review', 'Falls clinic referral', 'No follow-up needed']):labels[0]::VARCHAR AS FOLLOW_UP,\n       AI_EXTRACT(SUMMARY_TEXT, {'reason': 'the main reason the patient was admitted',\n                                 'conditions': 'the long-term conditions mentioned, comma separated',\n                                 'actions': 'what must happen after discharge, in one short sentence'}) AS FIELDS\n  FROM AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES;\n\n-- accuracy against the follow-up plan each summary was written with\nSELECT ROUND(AVG(IFF(i.FOLLOW_UP = s.GENERATED_FOLLOW_UP, 1, 0)) * 100, 1) AS PCT_MATCH\n  FROM AIHOL.ANALYTICS.HC_DISCHARGE_INSIGHTS i JOIN AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES s USING (SUMMARY_ID);\nSELECT s.GENERATED_FOLLOW_UP, COUNT(*) AS SUMMARIES, ROUND(AVG(IFF(i.FOLLOW_UP = s.GENERATED_FOLLOW_UP, 1, 0)) * 100, 1) AS PCT_MATCH\n  FROM AIHOL.ANALYTICS.HC_DISCHARGE_INSIGHTS i JOIN AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES s USING (SUMMARY_ID)\n GROUP BY 1 ORDER BY 3;\n\n-- 2. The community follow-up worklist: who needs a visit or a review, by specialty\nSELECT FOLLOW_UP, SPECIALTY, COUNT(*) AS PATIENTS,\n       AI_AGG(FIELDS:response:actions::VARCHAR, 'In one sentence, what do these patients need from community teams after discharge?') AS WHAT_THEY_NEED\n  FROM AIHOL.ANALYTICS.HC_DISCHARGE_INSIGHTS\n WHERE FOLLOW_UP IN ('District nurse home visit', 'Falls clinic referral', 'Pharmacist medication review')\n GROUP BY 1, 2 ORDER BY PATIENTS DESC LIMIT 10;\n\n-- 3. Read the GP referral letters (PDF) and triage by urgency\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.HC_REFERRAL_FIELDS AS\nSELECT RELATIVE_PATH AS FILE_NAME,\n       AI_EXTRACT(TO_FILE('@AIHOL.HEALTHCARE.HC_REFERRALS', RELATIVE_PATH),\n                  {'hospital_number': 'the patient hospital number', 'specialty': 'the specialty the patient is referred to',\n                   'urgency': 'the urgency: Routine, Urgent or Two-week wait'}) AS FIELDS\n  FROM DIRECTORY(@AIHOL.HEALTHCARE.HC_REFERRALS);\n\nSELECT COUNT(*) AS LETTERS,\n       COUNT_IF(f.FIELDS:response:urgency::VARCHAR = k.URGENCY) AS URGENCY_MATCHES,\n       COUNT_IF(f.FIELDS:response:hospital_number::VARCHAR = k.HOSPITAL_NUMBER) AS HOSPITAL_NUMBER_MATCHES\n  FROM AIHOL.ANALYTICS.HC_REFERRAL_FIELDS f JOIN AIHOL.HEALTHCARE.HC_REFERRAL_KEY k USING (FILE_NAME);\n"
+  },
+  {
+   "code": "HC-AI1",
+   "title": "Build a patient flow assistant",
+   "persona": "AI Builder",
+   "minutes": 35,
+   "prerequisites": "HC-OPS1 (the semantic view `ANALYTICS.HC_PATIENT_FLOW_SV`), or Fast-forward `hc_patient_flow_sv`",
+   "optional": "",
+   "question": "Can a site manager ask how full the wards are, or what happened in one patient's stay, without waiting for the information team?",
+   "build": [
+    "Function `AGENTS.HC_ADMISSION_LOOKUP`: one admission with its ward, stay, readmission and discharge summary",
+    "Agent `AGENTS.HC_FLOW_ASSISTANT`: flow questions through `HC_PATIENT_FLOW_SV`, single admissions through the lookup"
+   ],
+   "steps": [
+    {
+     "title": "Start from the patient flow semantic view",
+     "body": "If you did HC-OPS1, skip this step.\n1. At the top of this page, press **Fast-forward**.\n2. Choose **Patient flow semantic view**, then **Run**.\n**Tip:** Fast-forward builds HC-OPS1's semantic view in your own database, so you can start here.",
+     "where": "",
+     "prompt": "",
+     "sql": "",
+     "expect": "**Completed with Fast-forward** on this page",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Give the agent an admission lookup",
+     "body": "",
+     "where": "",
+     "prompt": "Create the function AIHOL.AGENTS.HC_ADMISSION_LOOKUP(ADMISSION_REF VARCHAR) returning VARIANT (name the argument ADMISSION_REF, so it doesn't clash with the ADMISSION_ID column): one admission from AIHOL.HEALTHCARE.HC_ADMISSIONS with its hospital name (HC_HOSPITALS), ward name (HC_WARDS), specialty, admission method, primary diagnosis, admitted and discharged times, length of stay, discharge destination, READMITTED_WITHIN_30_DAYS and the SUMMARY_TEXT from AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES when there is one, or an error object when there's no such admission. Return PATIENT_ID but no names or contact details. Test it on AD0001083.",
+     "sql": "",
+     "expect": "a JSON object for AD0001083: Gastroenterology at Ashgrove General Hospital, 6 days, discharged home, not readmitted, with its discharge summary",
+     "checkId": "hc_ai1_lookup",
+     "pasteInto": ""
+    },
+    {
+     "title": "Build the patient flow assistant",
+     "body": "",
+     "where": "",
+     "prompt": "Create the Cortex Agent AIHOL.AGENTS.HC_FLOW_ASSISTANT with two tools: PatientFlow, a Cortex Analyst tool on the semantic view AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV, and AdmissionLookup, the function AIHOL.AGENTS.HC_ADMISSION_LOOKUP (input admission_ref), both on warehouse AIHOL_WH. Instructions: answer briefly for hospital site managers, give percentages to one decimal place, never give clinical advice, use PatientFlow for occupancy, length of stay and readmission questions and AdmissionLookup when given an admission ID starting AD.",
+     "sql": "",
+     "expect": "the agent created",
+     "checkId": "hc_ai1_agent",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it",
+     "body": "1. Ask: \"Which hospital and specialty had the highest bed occupancy over the whole period, and how many days was it over capacity?\"\n2. Ask: \"What happened in admission AD0001083, and was the patient readmitted?\"\n**Important:** the agent answers from the semantic view's definitions, so its occupancy figures match HC-OPS1.",
+     "where": "**AI & ML** > **Agents** > **HC_FLOW_ASSISTANT** > **Preview**",
+     "prompt": "",
+     "sql": "",
+     "expect": "Elderly care at Wyndham Royal Infirmary at 99.9% with 284 ward-days over capacity, then the Gastroenterology stay at Ashgrove General Hospital, not readmitted, with what its discharge summary says",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "hc",
+   "track": "AI Builder",
+   "sqlPath": "industries/hc/modules/hc-ai1_flow_assistant/hc-ai1.sql",
+   "sql": "-- HC-AI1 answer key\n-- 1. A tool that looks up one admission, for questions about a single stay\nCREATE OR REPLACE FUNCTION AIHOL.AGENTS.HC_ADMISSION_LOOKUP(ADMISSION_REF VARCHAR)\nRETURNS VARIANT\nCOMMENT = 'Agent tool: one admission with its ward, hospital, stay, readmission and discharge summary (no patient names)'\nAS\n$$\n    SELECT COALESCE(ARRAY_AGG(OBJECT_CONSTRUCT(\n               'admission_id', a.ADMISSION_ID, 'patient_id', a.PATIENT_ID, 'hospital', h.HOSPITAL_NAME,\n               'ward', w.WARD_NAME, 'specialty', a.SPECIALTY, 'admission_method', a.ADMISSION_METHOD,\n               'primary_diagnosis', a.PRIMARY_DIAGNOSIS, 'admitted_at', a.ADMITTED_AT, 'discharged_at', a.DISCHARGED_AT,\n               'length_of_stay_days', a.LENGTH_OF_STAY_DAYS, 'discharge_destination', a.DISCHARGE_DESTINATION,\n               'readmitted_within_30_days', a.READMITTED_WITHIN_30_DAYS,\n               'discharge_summary', s.SUMMARY_TEXT))[0],\n             OBJECT_CONSTRUCT('error', 'No admission with ID ' || ADMISSION_REF))\n      FROM AIHOL.HEALTHCARE.HC_ADMISSIONS a\n      JOIN AIHOL.HEALTHCARE.HC_WARDS w ON w.WARD_ID = a.WARD_ID\n      JOIN AIHOL.HEALTHCARE.HC_HOSPITALS h ON h.HOSPITAL_ID = a.HOSPITAL_ID\n      LEFT JOIN AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES s ON s.ADMISSION_ID = a.ADMISSION_ID\n     WHERE a.ADMISSION_ID = ADMISSION_REF\n$$;\n\nSELECT AIHOL.AGENTS.HC_ADMISSION_LOOKUP((SELECT MIN(ADMISSION_ID) FROM AIHOL.HEALTHCARE.HC_DISCHARGE_SUMMARIES)) AS ONE_ADMISSION;\n\n-- 2. The agent: flow questions through the semantic view, single admissions through the tool\nCREATE OR REPLACE AGENT AIHOL.AGENTS.HC_FLOW_ASSISTANT\n  COMMENT = 'Agentic HOL - hospital patient flow assistant (HC-AI1)'\n  PROFILE = '{\"display_name\": \"Patient Flow Assistant\", \"color\": \"blue\"}'\n  FROM SPECIFICATION\n  $$\n  models:\n    orchestration: auto\n  instructions:\n    response: >\n      You help hospital operations and site managers. Be brief, give percentages to one decimal place,\n      and say which hospital, specialty or month a figure is for. You report operational data only:\n      never give clinical advice. All patients in this data are synthetic.\n    orchestration: >\n      For admissions, length of stay, 30-day readmission rate or bed occupancy by hospital, ward,\n      specialty, care team, age band or month, use PatientFlow.\n      If the user gives an admission ID (AD followed by digits), call AdmissionLookup.\n  tools:\n    - tool_spec:\n        type: cortex_analyst_text_to_sql\n        name: PatientFlow\n        description: Admissions, average length of stay, 30-day readmission rate, bed occupancy and days over capacity by hospital, ward, specialty, care team, age band and month.\n    - tool_spec:\n        type: generic\n        name: AdmissionLookup\n        description: Returns one admission by ID with its hospital, ward, length of stay, discharge destination, whether it was readmitted within 30 days and its discharge summary.\n        input_schema:\n          type: object\n          properties:\n            admission_ref:\n              type: string\n              description: The admission ID, e.g. AD0000123\n          required: [admission_ref]\n  tool_resources:\n    PatientFlow:\n      semantic_view: AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n    AdmissionLookup:\n      type: function\n      identifier: AIHOL.AGENTS.HC_ADMISSION_LOOKUP\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n  $$;\n"
+  },
+  {
+   "code": "HC-GOV1",
+   "title": "Protect patient data by care team",
+   "persona": "Information Governance",
+   "minutes": 25,
+   "prerequisites": "HC-C0",
+   "optional": "",
+   "question": "Can analysts work with patient data without seeing who the patients are, and can each care team see only the patients it looks after? Health data is special category data under UK GDPR: access needs a lawful basis and should be limited to the people caring for the patient.",
+   "build": [
+    "Table `GOVERNANCE.HC_PATIENTS`: your governed copy of the patients",
+    "Masking policies `GOVERNANCE.HC_MASK_IDENTIFIER` (names, address, postcode, phone, email) and `GOVERNANCE.HC_MASK_DOB` (date of birth reduced to the year)",
+    "Table `GOVERNANCE.HC_CARE_TEAM_ACCESS` and row access policy `GOVERNANCE.HC_CARE_TEAM_ONLY`: each role sees only its care team's patients"
+   ],
+   "steps": [
+    {
+     "title": "Take a governed copy",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.GOVERNANCE.HC_PATIENTS as a copy of AIHOL.HEALTHCARE.HC_PATIENTS, and tell me which columns identify a patient and which hold special category health data.",
+     "sql": "",
+     "expect": "30,000 rows; FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, ADDRESS, POSTCODE, PHONE and EMAIL flagged as identifiers, CONDITION_COUNT and CARE_TEAM as health data",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Mask what identifies the patient",
+     "body": "**Tip:** keeping the year of birth (and AGE) lets analysts still group by age band without seeing the exact date.",
+     "where": "",
+     "prompt": "Create the masking policy AIHOL.GOVERNANCE.HC_MASK_IDENTIFIER for strings that shows the value only when the role AIHOL_ADMIN is in the session and '*** masked ***' otherwise, and apply it to FIRST_NAME, LAST_NAME, ADDRESS, POSTCODE, PHONE and EMAIL on AIHOL.GOVERNANCE.HC_PATIENTS. Then create AIHOL.GOVERNANCE.HC_MASK_DOB for dates that shows the full date to AIHOL_ADMIN and only the first day of the year otherwise, and apply it to DATE_OF_BIRTH.",
+     "sql": "",
+     "expect": "two policies created, set on seven columns",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Give each care team only its patients",
+     "body": "**Important:** the policies travel with the table: Analyst, agents and dashboards built on it inherit them. Adding a team is one row in HC_CARE_TEAM_ACCESS, not a new policy.",
+     "where": "",
+     "prompt": "Create the table AIHOL.GOVERNANCE.HC_CARE_TEAM_ACCESS (ROLE_NAME, CARE_TEAM) with one row: AIHOL_RESTRICTED, Elderly care. Create the row access policy AIHOL.GOVERNANCE.HC_CARE_TEAM_ONLY on a VARCHAR that lets AIHOL_ADMIN see every row and any other role only rows whose care team is mapped to a role in its session in HC_CARE_TEAM_ACCESS, and add it to AIHOL.GOVERNANCE.HC_PATIENTS on CARE_TEAM. Then, with secondary roles off, switch to the role AIHOL_RESTRICTED, count the rows and care teams, and show 5 patients with their names, date of birth and postcode.",
+     "sql": "",
+     "expect": "as AIHOL_RESTRICTED, 4,243 patients in 1 care team (Elderly care), names and postcodes masked and dates of birth shown as 1 January of the birth year",
+     "checkId": "hc_gov1_policies",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "hc",
+   "track": "Information Governance",
+   "sqlPath": "industries/hc/modules/hc-gov1_protect_patients/hc-gov1.sql",
+   "sql": "-- HC-GOV1 answer key: a governed copy of the patients table. Identifiers are masked by role, dates of\n-- birth reduced to the year, and each care team sees only its own patients (row access by care team).\nCREATE OR REPLACE TABLE AIHOL.GOVERNANCE.HC_PATIENTS AS SELECT * FROM AIHOL.HEALTHCARE.HC_PATIENTS;\n\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_IDENTIFIER AS (val STRING) RETURNS STRING ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE '*** masked ***' END;\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_DOB AS (val DATE) RETURNS DATE ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE DATE_TRUNC('year', val) END;\nALTER TABLE AIHOL.GOVERNANCE.HC_PATIENTS MODIFY\n    COLUMN FIRST_NAME SET MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_IDENTIFIER,\n    COLUMN LAST_NAME SET MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_IDENTIFIER,\n    COLUMN ADDRESS SET MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_IDENTIFIER,\n    COLUMN POSTCODE SET MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_IDENTIFIER,\n    COLUMN PHONE SET MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_IDENTIFIER,\n    COLUMN EMAIL SET MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_IDENTIFIER,\n    COLUMN DATE_OF_BIRTH SET MASKING POLICY AIHOL.GOVERNANCE.HC_MASK_DOB;\n\n-- which role works in which care team\nCREATE OR REPLACE TABLE AIHOL.GOVERNANCE.HC_CARE_TEAM_ACCESS (ROLE_NAME VARCHAR, CARE_TEAM VARCHAR);\nINSERT INTO AIHOL.GOVERNANCE.HC_CARE_TEAM_ACCESS VALUES ('AIHOL_RESTRICTED', 'Elderly care');\n\nCREATE OR REPLACE ROW ACCESS POLICY AIHOL.GOVERNANCE.HC_CARE_TEAM_ONLY AS (team VARCHAR) RETURNS BOOLEAN ->\n    IS_ROLE_IN_SESSION('AIHOL_ADMIN')\n    OR EXISTS (SELECT 1 FROM AIHOL.GOVERNANCE.HC_CARE_TEAM_ACCESS m\n                WHERE m.CARE_TEAM = team AND IS_ROLE_IN_SESSION(m.ROLE_NAME));\nALTER TABLE AIHOL.GOVERNANCE.HC_PATIENTS ADD ROW ACCESS POLICY AIHOL.GOVERNANCE.HC_CARE_TEAM_ONLY ON (CARE_TEAM);\n\nSELECT COUNT(*) AS ADMIN_SEES FROM AIHOL.GOVERNANCE.HC_PATIENTS;\n\n-- what the Elderly care team's role sees\nUSE SECONDARY ROLES NONE;\nUSE ROLE AIHOL_RESTRICTED;\nSELECT COUNT(*) AS PATIENTS, COUNT(DISTINCT CARE_TEAM) AS CARE_TEAMS FROM AIHOL.GOVERNANCE.HC_PATIENTS;\nSELECT HOSPITAL_NUMBER, FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, POSTCODE, AGE, CARE_TEAM, CONDITION_COUNT\n  FROM AIHOL.GOVERNANCE.HC_PATIENTS LIMIT 5;\n"
+  }
+ ],
+ "catchups": [
+  {
+   "name": "hc patient flow sv",
+   "industry": "hc",
+   "sqlPath": "industries/hc/catchup/hc_patient_flow_sv.sql",
+   "sql": "-- =====================================================\n-- HEALTHCARE PACK - CATCH-UP SCRIPT\n-- PATIENT FLOW SEMANTIC VIEW (what HC-OPS1 builds)\n-- Run by the Fast-forward button when an attendee skipped HC-OPS1 and needs HC_PATIENT_FLOW_SV (HC-AI1).\n-- Safe to re-run. Keep in step with modules/hc-ops1_patient_flow/hc-ops1.sql.\n-- =====================================================\nUSE ROLE {{ LAB_ROLE }};\nUSE SECONDARY ROLES NONE;   -- see exactly what an attendee sees\nUSE WAREHOUSE AIHOL_WH;\nUSE SCHEMA {{ LAB_DB }}.ANALYTICS;\n\nCALL AIHOL.LAB.CATCHUP_STEP(1, 1, 'Building the patient flow semantic view');\nCREATE OR REPLACE SEMANTIC VIEW {{ LAB_DB }}.ANALYTICS.HC_PATIENT_FLOW_SV\n  TABLES (\n    admissions AS AIHOL.HEALTHCARE.HC_ADMISSIONS PRIMARY KEY (ADMISSION_ID) WITH SYNONYMS = ('spells', 'inpatient stays') COMMENT = 'One row per admission, with discharge and 30-day readmission',\n    occupancy AS AIHOL.HEALTHCARE.HC_BED_OCCUPANCY PRIMARY KEY (OCCUPANCY_DATE, WARD_ID) WITH SYNONYMS = ('bed census', 'beds') COMMENT = 'Midnight bed census, one row per ward per day',\n    wards AS AIHOL.HEALTHCARE.HC_WARDS PRIMARY KEY (WARD_ID) COMMENT = 'One row per ward',\n    hospitals AS AIHOL.HEALTHCARE.HC_HOSPITALS PRIMARY KEY (HOSPITAL_ID) WITH SYNONYMS = ('sites') COMMENT = 'One row per hospital',\n    patients AS AIHOL.HEALTHCARE.HC_PATIENTS PRIMARY KEY (PATIENT_ID) COMMENT = 'One row per synthetic patient'\n  )\n  RELATIONSHIPS (\n    admission_ward AS admissions (WARD_ID) REFERENCES wards,\n    admission_patient AS admissions (PATIENT_ID) REFERENCES patients,\n    occupancy_ward AS occupancy (WARD_ID) REFERENCES wards,\n    ward_hospital AS wards (HOSPITAL_ID) REFERENCES hospitals\n  )\n  FACTS (\n    admissions.length_of_stay AS LENGTH_OF_STAY_DAYS,\n    occupancy.occupied_beds AS OCCUPIED_BEDS,\n    occupancy.beds_available AS BEDS_AVAILABLE\n  )\n  DIMENSIONS (\n    hospitals.hospital_name AS HOSPITAL_NAME,\n    wards.ward_name AS WARD_NAME,\n    wards.specialty AS SPECIALTY WITH SYNONYMS = ('department'),\n    admissions.admission_method AS ADMISSION_METHOD,\n    admissions.discharge_day AS DISCHARGE_DAY,\n    admissions.admission_month AS DATE_TRUNC('month', ADMITTED_AT),\n    occupancy.occupancy_date AS OCCUPANCY_DATE,\n    occupancy.occupancy_month AS DATE_TRUNC('month', OCCUPANCY_DATE),\n    patients.care_team AS CARE_TEAM,\n    patients.age_band AS CASE WHEN AGE >= 75 THEN '75+' WHEN AGE >= 50 THEN '50-74' ELSE '18-49' END\n  )\n  METRICS (\n    admissions.admissions AS COUNT(ADMISSION_ID),\n    admissions.average_length_of_stay AS AVG(LENGTH_OF_STAY_DAYS) WITH SYNONYMS = ('ALOS', 'average stay'),\n    admissions.readmission_rate AS 100 * COUNT_IF(READMITTED_WITHIN_30_DAYS) / NULLIF(COUNT(READMITTED_WITHIN_30_DAYS), 0) WITH SYNONYMS = ('30-day readmission rate'),\n    occupancy.bed_occupancy_pct AS 100 * SUM(OCCUPIED_BEDS) / NULLIF(SUM(BEDS_AVAILABLE), 0) WITH SYNONYMS = ('occupancy', 'bed occupancy'),\n    occupancy.occupied_bed_days AS SUM(OCCUPIED_BEDS),\n    occupancy.days_over_capacity AS COUNT_IF(OCCUPIED_BEDS > BEDS_AVAILABLE) WITH SYNONYMS = ('ward days over capacity')\n  )\n  COMMENT = 'Patient flow: one definition of admissions, length of stay, readmission and bed occupancy (HC-OPS1)';\n",
+   "id": "hc_patient_flow_sv",
+   "label": "Patient flow semantic view",
+   "detail": "HC_PATIENT_FLOW_SV, the semantic view HC-OPS1 builds (a few seconds)",
+   "modules": [
+    "HC-OPS1"
+   ]
+  }
+ ],
+ "checks": {
+  "HC-OPS1": [
+   {
+    "id": "hc_ops1_semantic_view",
+    "label": "Semantic view HC_PATIENT_FLOW_SV created",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'HC_PATIENT_FLOW_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'HC_PATIENT_FLOW_SV found', 'HC_PATIENT_FLOW_SV not found') AS DETAIL FROM $1",
+    "hint": "Paste the semantic view prompt; keep the name HC_PATIENT_FLOW_SV in AIHOL.ANALYTICS."
+   },
+   {
+    "id": "hc_ops1_semantic_query",
+    "label": "HC_PATIENT_FLOW_SV answers bed occupancy by specialty",
+    "sql": "SELECT COUNT(*) >= 10 AND MAX(BED_OCCUPANCY_PCT) > 50 AS OK, COUNT(*) || ' specialties returned' AS DETAIL FROM SEMANTIC_VIEW(\n              AIHOL.ANALYTICS.HC_PATIENT_FLOW_SV DIMENSIONS wards.specialty METRICS occupancy.bed_occupancy_pct)",
+    "hint": "Keep the logical names from the prompt: table wards with dimension specialty, table occupancy with metric bed_occupancy_pct."
+   }
+  ],
+  "HC-DS1": [
+   {
+    "id": "hc_ds1_features",
+    "label": "Discharge features built, with readmissions labelled",
+    "sql": "SELECT COUNT(*) >= 40000 AND COUNT_IF(READMITTED) > 0 AS OK, COUNT(*) || ' discharges, ' || COUNT_IF(READMITTED) || ' readmitted' AS DETAIL\n            FROM AIHOL.ML.HC_READMIT_FEATURES",
+    "hint": "Paste the features prompt: discharges from 1 January to 31 October 2026, with READMITTED from READMITTED_WITHIN_30_DAYS."
+   },
+   {
+    "id": "hc_ds1_scored",
+    "label": "Every discharge has a readmission probability",
+    "sql": "SELECT COUNT(*) >= 40000 AND COUNT(READMIT_PROBABILITY) = COUNT(*) AS OK, COUNT(*) || ' discharges scored' AS DETAIL\n            FROM AIHOL.ML.HC_READMIT_SCORES",
+    "hint": "Train HC_READMIT_MODEL, then paste the scoring prompt."
+   }
+  ],
+  "HC-CA1": [
+   {
+    "id": "hc_ca1_insights",
+    "label": "Every discharge summary read into HC_DISCHARGE_INSIGHTS",
+    "sql": "SELECT COUNT(*) >= 400 AND COUNT(FOLLOW_UP) >= 400 AS OK, COUNT(*) || ' summaries, ' || COUNT(DISTINCT FOLLOW_UP) || ' follow-up plans' AS DETAIL\n            FROM AIHOL.ANALYTICS.HC_DISCHARGE_INSIGHTS",
+    "hint": "Paste the first prompt: the table needs a FOLLOW_UP label for all 400 summaries."
+   },
+   {
+    "id": "hc_ca1_referrals",
+    "label": "Referral letters read into HC_REFERRAL_FIELDS",
+    "sql": "SELECT COUNT(*) >= 100 AS OK, COUNT(*) || ' rows' AS DETAIL FROM AIHOL.ANALYTICS.HC_REFERRAL_FIELDS",
+    "hint": "Paste the referral prompt: one row per PDF on @AIHOL.HEALTHCARE.HC_REFERRALS."
+   }
+  ],
+  "HC-AI1": [
+   {
+    "id": "hc_ai1_lookup",
+    "label": "Function HC_ADMISSION_LOOKUP created",
+    "sql": "SHOW USER FUNCTIONS LIKE 'HC_ADMISSION_LOOKUP' IN SCHEMA AIHOL.AGENTS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'HC_ADMISSION_LOOKUP found', 'HC_ADMISSION_LOOKUP not found') AS DETAIL FROM $1",
+    "hint": "Paste the lookup prompt; name the function AIHOL.AGENTS.HC_ADMISSION_LOOKUP."
+   },
+   {
+    "id": "hc_ai1_agent",
+    "label": "Agent HC_FLOW_ASSISTANT created",
+    "sql": "SHOW AGENTS LIKE 'HC_FLOW_ASSISTANT' IN SCHEMA AIHOL.AGENTS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'HC_FLOW_ASSISTANT found', 'HC_FLOW_ASSISTANT not found') AS DETAIL FROM $1",
+    "hint": "Finish HC-OPS1 (the semantic view) or press Fast-forward, then paste the agent prompt."
+   }
+  ],
+  "HC-GOV1": [
+   {
+    "id": "hc_gov1_policies",
+    "label": "Masking and care-team row access protect HC_PATIENTS",
+    "sql": "SELECT COUNT_IF(POLICY_KIND = 'MASKING_POLICY') >= 6 AND COUNT_IF(POLICY_KIND = 'ROW_ACCESS_POLICY') > 0 AS OK,\n                   COUNT_IF(POLICY_KIND = 'MASKING_POLICY') || ' masked columns; ' || COALESCE(LISTAGG(DISTINCT POLICY_NAME, ', '), 'no policies') AS DETAIL\n            FROM TABLE(AIHOL.INFORMATION_SCHEMA.POLICY_REFERENCES(REF_ENTITY_NAME => 'AIHOL.GOVERNANCE.HC_PATIENTS', REF_ENTITY_DOMAIN => 'TABLE'))",
+    "hint": "Paste the masking prompt (names, address, postcode, phone, email, date of birth) and the care-team prompt."
+   }
+  ]
+ },
+ "prereqs": {
+  "HC-AI1": [
+   {
+    "id": "hc_ai1_needs_sv",
+    "label": "HC-OPS1's semantic view HC_PATIENT_FLOW_SV exists",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'HC_PATIENT_FLOW_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'HC_PATIENT_FLOW_SV found', 'HC_PATIENT_FLOW_SV not found') AS DETAIL FROM $1",
+    "hint": "Finish HC-OPS1 first, or press Fast-forward to build it."
+   }
+  ]
+ },
+ "useCases": [
+  {
+   "id": "hc-safer-discharge",
+   "title": "Cut avoidable readmissions after discharge",
+   "business": "Hospital care",
+   "question": "Which patients are most likely to come back as an emergency within 30 days, and what follow-up have they been given?",
+   "outcome": "A readmission probability for every discharge, the pattern that drives it, and each patient's follow-up plan read from the discharge summary.",
+   "roles": [
+    "Data Scientist",
+    "Clinical Analyst"
+   ],
+   "steps": [
+    {
+     "code": "HC-C0",
+     "why": "See admissions, length of stay and readmission by age band."
+    },
+    {
+     "code": "HC-DS1",
+     "why": "Build features, train a classification model and score every discharge."
+    },
+    {
+     "code": "HC-CA1",
+     "why": "Read the follow-up plan from every discharge summary with AI SQL."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "demo": {
+    "stop": "readmission-risk"
+   },
+   "industry": "hc"
+  },
+  {
+   "id": "hc-bed-flow-answers",
+   "title": "Answers on bed pressure for site managers",
+   "business": "Hospital care",
+   "question": "Can a site manager see which wards are full, and look up a single stay, without raising a ticket?",
+   "outcome": "One trusted definition of bed occupancy, length of stay and readmission in a semantic view, and an agent that answers flow questions and looks up admissions.",
+   "roles": [
+    "Operations Manager",
+    "AI Builder"
+   ],
+   "steps": [
+    {
+     "code": "HC-OPS1",
+     "why": "Define occupancy, length of stay and readmission once in a semantic view."
+    },
+    {
+     "code": "HC-AI1",
+     "why": "Build a patient flow assistant on the semantic view and an admission lookup."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "demo": {
+    "stop": "wards-under-pressure"
+   },
+   "industry": "hc"
+  },
+  {
+   "id": "hc-community-follow-up",
+   "title": "Hand over discharges safely to community teams",
+   "business": "Community care",
+   "question": "Which discharged patients need a district nurse, a falls clinic or a medication review, and can only their own care team see them?",
+   "outcome": "A community follow-up worklist read from discharge summaries, triaged referral letters, and patient data masked and limited to each care team.",
+   "roles": [
+    "Clinical Analyst",
+    "Information Governance"
+   ],
+   "steps": [
+    {
+     "code": "HC-CA1",
+     "why": "Read follow-up plans and referral letters into worklists with AI SQL."
+    },
+    {
+     "code": "HC-GOV1",
+     "why": "Mask identifiers and give each care team only its own patients."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "hc"
+  }
+ ],
+ "architecture": {
+  "lanes": [
+   {
+    "lane": "Sources",
+    "icon": "Download",
+    "summary": "Generated at install, never shipped as files",
+    "items": [
+     {
+      "name": "Patients and admissions",
+      "detail": "30,000 synthetic patients, 120,000 admissions",
+      "modules": [
+       "HC-C0",
+       "HC-DS1"
+      ]
+     },
+     {
+      "name": "Beds and clinics",
+      "detail": "daily ward census, 150,000 outpatient appointments",
+      "modules": [
+       "HC-C0",
+       "HC-OPS1"
+      ]
+     },
+     {
+      "name": "Letters",
+      "detail": "AI-written discharge summaries, GP referral PDFs",
+      "modules": [
+       "HC-CA1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Understand",
+    "icon": "Sparkles",
+    "summary": "AI SQL on clinical letters",
+    "items": [
+     {
+      "name": "Discharge insights",
+      "detail": "follow-up plan, conditions and actions per summary",
+      "modules": [
+       "HC-CA1"
+      ]
+     },
+     {
+      "name": "Referral triage",
+      "detail": "urgency and specialty read from PDFs",
+      "modules": [
+       "HC-CA1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Serve",
+    "icon": "BarChart3",
+    "summary": "One definition of patient flow",
+    "items": [
+     {
+      "name": "Semantic view",
+      "detail": "occupancy, length of stay, readmission by ward and month",
+      "modules": [
+       "HC-OPS1"
+      ]
+     },
+     {
+      "name": "Readmission risk",
+      "detail": "a model scores who may come back within 30 days",
+      "modules": [
+       "HC-DS1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Act",
+    "icon": "Bot",
+    "summary": "Answers for site and bed managers",
+    "items": [
+     {
+      "name": "Patient flow assistant",
+      "detail": "flow questions and single admissions in plain English",
+      "modules": [
+       "HC-AI1"
+      ]
+     }
+    ]
+   }
+  ],
+  "governance": {
+   "name": "Patient data protected by role and care team",
+   "icon": "ShieldCheck",
+   "detail": "identifiers masked, each care team sees only its own patients (UK GDPR special category data)",
+   "modules": [
+    "HC-GOV1"
+   ]
+  },
+  "intro": "An invented hospital trust's beds, admissions, clinics and letters are generated in the account at install, then every persona works from one governed copy: operations, data science, clinical analysts, AI builders and information governance.",
+  "points": [
+   {
+    "title": "One record of the patient journey",
+    "body": "Admissions, bed census, clinics and discharge summaries join on the patient and the ward, so operations and clinical teams see the same story."
+   },
+   {
+    "title": "Letters are just more data",
+    "body": "Discharge summaries and GP referral letters sit beside the tables and are read with AI SQL, not exported to another tool."
+   },
+   {
+    "title": "The semantic view is the shared language",
+    "body": "Bed occupancy, length of stay and readmission are defined once and reused by Analyst, agents and dashboards."
+   },
+   {
+    "title": "Special category data is protected where it lives",
+    "body": "Health data is special category data under UK GDPR: identifiers are masked by role and each care team sees only its own patients."
+   }
+  ]
+ },
+ "pathways": {
+  "Operations Manager": {
+   "blurb": "See which wards are full and when, and give site managers one trusted definition of bed occupancy they can question in plain English.",
+   "modules": [
+    "HC-C0",
+    "HC-OPS1"
+   ]
+  },
+  "Data Scientist": {
+   "blurb": "Find the discharges most likely to come back as emergencies within 30 days, and explain why, before the patient leaves.",
+   "modules": [
+    "HC-C0",
+    "HC-DS1"
+   ]
+  },
+  "Clinical Analyst": {
+   "blurb": "Turn discharge summaries and GP referral letters into follow-up worklists and triage queues with AI SQL.",
+   "modules": [
+    "HC-C0",
+    "HC-CA1"
+   ]
+  },
+  "AI Builder": {
+   "blurb": "Build a patient flow assistant that answers bed and readmission questions and looks up single admissions, on the same governed data.",
+   "modules": [
+    "HC-C0",
+    "HC-OPS1",
+    "HC-AI1"
+   ]
+  },
+  "Information Governance": {
+   "blurb": "Let analysts work with patient data without seeing who the patients are, and make sure each care team sees only its own patients.",
+   "modules": [
+    "HC-C0",
+    "HC-GOV1"
+   ]
+  }
+ }
+}
